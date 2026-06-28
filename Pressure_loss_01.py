@@ -165,13 +165,13 @@ class PressureLossWindow(QMainWindow):
         if selected_filter.lower().endswith(".xy") or file_path.lower().endswith(".xy"):
             with open(file_path, "w", encoding="utf-8") as handle:
                 for time_value, pressure_value in zip(self.current_times, self.current_pressures):
-                    handle.write(f"{time_value:.9f}\t{pressure_value:.9f}\n")
+                    handle.write(f"{time_value:.2f}\t{pressure_value:.2f}\n")
         else:
             with open(file_path, "w", newline="", encoding="utf-8") as handle:
                 writer = csv.writer(handle)
                 writer.writerow(["time_s", "pressure_kPa"])
                 for time_value, pressure_value in zip(self.current_times, self.current_pressures):
-                    writer.writerow([f"{time_value:.9f}", f"{pressure_value:.9f}"])
+                    writer.writerow([f"{time_value:.2f}", f"{pressure_value:.2f}"])
 
     def reset_inputs(self):
         self.temperature_input.setValue(293.15)
